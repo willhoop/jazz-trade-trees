@@ -6,88 +6,100 @@
 <title>Utah Jazz Trade Trees</title>
 <style>
   :root{
-    --ink:#1a1a1a;
-    --sub:#5c5c5c;
-    --rule:#d9d9d9;
-    --rule-lt:#ececec;
-    --navy:#00275d;
-    --roster:#1a7f4e;
-    --future:#8a5a00;
-    --jjj:#6b46a8;
-    --spent:#8a8a8a;
+    --paper:#f6f3ec;
+    --panel:#fffdf9;
+    --ink:#2b2823;
+    --sub:#6f6a5f;
+    --rule:#e3ddd0;
+    --rule-lt:#ece7db;
+    --navy:#1d3a6b;
+    --roster:#2e7d51;   --roster-bg:#eaf4ee;
+    --future:#996312;   --future-bg:#f8f0e0;
+    --jjj:#6d4fa3;      --jjj-bg:#f0ebf7;
+    --spent:#8d867a;    --spent-bg:#efece5;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   body{
-    background:#fff;color:var(--ink);
+    background:var(--paper);color:var(--ink);
     font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
     font-size:15px;line-height:1.5;
     padding:32px 16px 72px;
   }
   .wrap{max-width:820px;margin:0 auto}
 
-  h1{font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:28px;line-height:1.15;letter-spacing:-.01em}
+  h1{font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:28px;line-height:1.15;letter-spacing:-.01em;color:var(--navy)}
   .sub{color:var(--sub);font-size:14px;margin-top:6px;max-width:56ch}
 
   .tabs{display:flex;gap:22px;margin-top:26px;border-bottom:1px solid var(--rule)}
   .tab{appearance:none;border:none;background:none;cursor:pointer;font:inherit;
     font-size:14px;color:var(--sub);padding:0 0 9px;border-bottom:2px solid transparent;margin-bottom:-1px}
-  .tab.on{color:var(--ink);font-weight:600;border-bottom-color:var(--ink)}
+  .tab.on{color:var(--navy);font-weight:600;border-bottom-color:var(--navy)}
   .pane{display:none}
   .pane.on{display:block}
 
   .legend{margin:18px 0 0;font-size:13px;color:var(--sub)}
   .legend span{white-space:nowrap}
-  .lg{font-weight:600}
-  .lg.roster{color:var(--roster)} .lg.future{color:var(--future)}
-  .lg.jjj{color:var(--jjj)} .lg.spent{color:var(--spent)}
+  .lg{font-weight:600;padding:2px 7px;border-radius:4px}
+  .lg.roster{color:var(--roster);background:var(--roster-bg)}
+  .lg.future{color:var(--future);background:var(--future-bg)}
+  .lg.jjj{color:var(--jjj);background:var(--jjj-bg)}
+  .lg.spent{color:var(--spent);background:var(--spent-bg)}
   .legend .sep{color:var(--rule);padding:0 7px}
 
-  section{margin-top:36px}
-  h2{font-family:Georgia,"Times New Roman",serif;font-size:20px;font-weight:700}
-  .smeta{color:var(--sub);font-size:13px;margin:2px 0 4px}
+  section{margin-top:32px}
+  h2{font-family:Georgia,"Times New Roman",serif;font-size:20px;font-weight:700;color:var(--navy)}
+  .smeta{color:var(--sub);font-size:13px;margin:2px 0 10px}
 
-  .tree{border-top:1px solid var(--ink);margin-top:10px}
-  .item{display:grid;grid-template-columns:200px 1fr 190px;gap:6px 20px;
-    padding:13px 0;border-bottom:1px solid var(--rule-lt);align-items:baseline}
+  .tree{background:var(--panel);border:1px solid var(--rule);border-radius:8px;overflow:hidden}
+  .item{display:grid;grid-template-columns:190px 1fr 185px;gap:6px 20px;
+    padding:13px 16px 13px 13px;border-bottom:1px solid var(--rule-lt);align-items:baseline;
+    border-left:3px solid transparent}
+  .item:last-child{border-bottom:none}
+  .item.roster{border-left-color:var(--roster)}
+  .item.future{border-left-color:var(--future)}
+  .item.jjj{border-left-color:var(--jjj)}
+  .item.spent{border-left-color:var(--spent)}
   @media(max-width:640px){
-    .item{grid-template-columns:1fr;padding:12px 0}
+    .item{grid-template-columns:1fr;padding:12px 14px 12px 11px}
   }
   .a .lab{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--sub)}
   .a .name{font-weight:600}
-  .p{color:#333;font-size:14px}
-  .p .arr{color:var(--sub)}
+  .p{color:#4c473d;font-size:14px}
+  .p .arr{color:#b0a892}
   .o{font-size:14px;font-weight:600;text-align:right}
   @media(max-width:640px){.o{text-align:left}}
   .o .st{font-size:11px;text-transform:uppercase;letter-spacing:.06em;font-weight:700;display:block}
   .o.roster .st{color:var(--roster)} .o.future .st{color:var(--future)}
   .o.jjj .st{color:var(--jjj)} .o.spent .st{color:var(--spent)}
 
-  .converge{margin-top:36px;padding-top:14px;border-top:3px double var(--ink)}
-  .converge h3{font-family:Georgia,"Times New Roman",serif;font-size:18px;font-weight:700}
-  .converge p{color:#333;font-size:14px;margin-top:8px;max-width:64ch}
-  .converge table{margin-top:14px;border-collapse:collapse;font-size:14px;width:100%;max-width:560px}
+  .converge{margin-top:32px;background:var(--jjj-bg);border:1px solid #ddd0ee;border-radius:8px;padding:18px 18px 14px}
+  .converge h3{font-family:Georgia,"Times New Roman",serif;font-size:18px;font-weight:700;color:var(--jjj)}
+  .converge p{color:#4c473d;font-size:14px;margin-top:8px;max-width:64ch}
+  .converge table{margin-top:12px;border-collapse:collapse;font-size:14px;width:100%;max-width:560px}
   .converge td,.converge th{padding:6px 14px 6px 0;text-align:left;vertical-align:top}
-  .converge th{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--sub);font-weight:600;white-space:nowrap}
-  .converge tr{border-bottom:1px solid var(--rule-lt)}
+  .converge th{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--jjj);font-weight:600;white-space:nowrap}
+  .converge tr{border-bottom:1px solid #ddd0ee}
   .converge tr:last-child{border-bottom:none}
-  .converge .ret td{font-weight:600;border-top:1px solid var(--ink)}
+  .converge .ret td{font-weight:700;border-top:1px solid var(--jjj)}
 
-  .sumline{margin:20px 0 0;font-size:14px}
-  .sumline b{font-size:17px}
-  .sumline .sep{color:var(--rule);padding:0 8px}
+  .sumline{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
+  .stat{background:var(--panel);border:1px solid var(--rule);border-radius:8px;padding:10px 16px;font-size:13px;color:var(--sub)}
+  .stat b{display:block;font-size:22px;color:var(--navy);font-family:Georgia,serif}
 
-  table.picks{width:100%;border-collapse:collapse;margin-top:10px;font-size:14px}
+  .tblock{margin-top:26px;background:var(--panel);border:1px solid var(--rule);border-radius:8px;padding:14px 16px 6px}
+  table.picks{width:100%;border-collapse:collapse;font-size:14px}
   table.picks caption{text-align:left;font-family:Georgia,"Times New Roman",serif;
-    font-size:17px;font-weight:700;padding-bottom:6px}
+    font-size:17px;font-weight:700;padding-bottom:8px;color:var(--navy)}
   table.picks th{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--sub);
-    font-weight:600;text-align:left;padding:6px 12px 6px 0;border-bottom:1px solid var(--ink)}
-  table.picks td{padding:8px 12px 8px 0;border-bottom:1px solid var(--rule-lt);vertical-align:top}
-  table.picks .yr{width:56px;font-weight:600}
-  table.picks .n{width:36px}
+    font-weight:600;text-align:left;padding:6px 12px 6px 8px;border-bottom:1px solid var(--rule)}
+  table.picks td{padding:8px 12px 8px 8px;border-bottom:1px solid var(--rule-lt);vertical-align:top}
+  table.picks tr:last-child td{border-bottom:none}
+  table.picks tbody tr:nth-child(odd) td{background:#faf7f0}
+  table.picks .yr{width:56px;font-weight:600;color:var(--navy)}
+  table.picks .n{width:36px;font-weight:600}
   table.picks .via{color:var(--sub);font-size:13px}
-  .tblock{margin-top:30px}
 
-  .foot{margin-top:28px;padding-top:12px;border-top:1px solid var(--rule);
+  .foot{margin-top:26px;padding-top:12px;border-top:1px solid var(--rule);
     color:var(--sub);font-size:13px;line-height:1.6;max-width:70ch}
 </style>
 </head>
@@ -108,7 +120,7 @@
     <p class="legend">
       <span class="lg roster">Roster</span> on the team now<span class="sep">·</span>
       <span class="lg future">Picks</span> future picks Utah holds<span class="sep">·</span>
-      <span class="lg jjj">JJJ</span> fed the Jaren Jackson Jr. trade<span class="sep">·</span>
+      <span class="lg jjj">JJJ</span> fed the Jackson trade<span class="sep">·</span>
       <span class="lg spent">Spent</span> departed
     </p>
 
@@ -117,37 +129,37 @@
       <div class="smeta">July 2022 — 5 players, 4 first-round picks, 1 swap</div>
       <div class="tree">
 
-        <div class="item">
+        <div class="item roster">
           <div class="a"><span class="lab">Draft pick</span><span class="name">2023 Wolves 1st</span></div>
           <div class="p"><span class="arr">→</span> Became No. 16 pick, 2023 draft</div>
           <div class="o roster"><span class="st">Roster</span>Keyonte George</div>
         </div>
 
-        <div class="item">
+        <div class="item future">
           <div class="a"><span class="lab">Player</span><span class="name">Walker Kessler</span></div>
           <div class="p"><span class="arr">→</span> Sign-and-trade to Lakers, July 1, 2026</div>
           <div class="o future"><span class="st">Picks</span>LAL 2031 &amp; 2033 + 2 swaps</div>
         </div>
 
-        <div class="item">
+        <div class="item jjj">
           <div class="a"><span class="lab">Players</span><span class="name">Beasley + Vanderbilt</span></div>
           <div class="p"><span class="arr">→</span> D'Angelo Russell three-team deal, Feb 2023 <span class="arr">→</span> became Lakers 2027 1st (top-4 protected)</div>
           <div class="o jjj"><span class="st">JJJ</span>Traded for Jackson</div>
         </div>
 
-        <div class="item">
+        <div class="item spent">
           <div class="a"><span class="lab">Draft pick</span><span class="name">2025 Wolves 1st</span></div>
           <div class="p"><span class="arr">→</span> No. 21, 2025 — Will Riley, then flipped</div>
           <div class="o spent"><span class="st">Spent</span>Traded to Washington</div>
         </div>
 
-        <div class="item">
+        <div class="item future">
           <div class="a"><span class="lab">Draft picks</span><span class="name">2027 &amp; 2029 Wolves 1sts</span></div>
           <div class="p"><span class="arr">→</span> Pooled with Cleveland picks — see Future assets tab</div>
           <div class="o future"><span class="st">Picks</span>Still owed to Utah</div>
         </div>
 
-        <div class="item">
+        <div class="item spent">
           <div class="a"><span class="lab">Player + extras</span><span class="name">Beverley · Bolmaro · 2026 swap</span></div>
           <div class="p"><span class="arr">→</span> Beverley to Lakers for Talen Horton-Tucker</div>
           <div class="o spent"><span class="st">Spent</span>All departed / dormant</div>
@@ -161,37 +173,37 @@
       <div class="smeta">September 2022 — 3 players, 3 first-round picks, 2 swaps</div>
       <div class="tree">
 
-        <div class="item">
+        <div class="item roster">
           <div class="a"><span class="lab">Player</span><span class="name">Lauri Markkanen</span></div>
           <div class="p"><span class="arr">→</span> Broke out as an All-Star, re-signed to a max</div>
           <div class="o roster"><span class="st">Roster</span>Markkanen, cornerstone</div>
         </div>
 
-        <div class="item">
+        <div class="item roster">
           <div class="a"><span class="lab">Player</span><span class="name">Collin Sexton</span></div>
           <div class="p"><span class="arr">→</span> Traded to Charlotte, 2025</div>
           <div class="o roster"><span class="st">Roster</span>Jusuf Nurkić</div>
         </div>
 
-        <div class="item">
+        <div class="item roster">
           <div class="a"><span class="lab">Player</span><span class="name">Ochai Agbaji</span></div>
           <div class="p"><span class="arr">→</span> With Olynyk to Toronto, Feb 2024, for Porter Jr., Lewis Jr. and a 2024 1st <span class="arr">→</span> pick (worst of OKC/LAC/HOU/UTA, via the Siakam trade) landed at No. 29</div>
           <div class="o roster"><span class="st">Roster</span>Isaiah Collier</div>
         </div>
 
-        <div class="item">
+        <div class="item jjj">
           <div class="a"><span class="lab">Draft pick</span><span class="name">2025 Cavs 1st (No. 29)</span></div>
           <div class="p"><span class="arr">→</span> To Phoenix with worst-of 2027 &amp; 2029 <span class="arr">→</span> became Suns 2031 1st (unprotected)</div>
           <div class="o jjj"><span class="st">JJJ</span>Suns 2031, traded for Jackson</div>
         </div>
 
-        <div class="item">
+        <div class="item jjj">
           <div class="a"><span class="lab">Draft pick</span><span class="name">2027 Cavs 1st</span></div>
           <div class="p"><span class="arr">→</span> In the most-favorable 2027 pool sent to Memphis</div>
           <div class="o jjj"><span class="st">JJJ</span>Feeds Jackson package</div>
         </div>
 
-        <div class="item">
+        <div class="item future">
           <div class="a"><span class="lab">Picks</span><span class="name">2029 Cavs 1st · 2026 &amp; 2028 swaps</span></div>
           <div class="p"><span class="arr">→</span> 2029 first still owed; 2028 swap still live</div>
           <div class="o future"><span class="st">Picks</span>2029 first still owed</div>
@@ -219,16 +231,17 @@
   <!-- ================= ASSETS PANE ================= -->
   <div class="pane" id="assets">
 
-    <p class="sumline">
-      <b>10</b> first-round picks through 2033<span class="sep">·</span>
-      <b>11</b> second-round picks<span class="sep">·</span>
-      <b>3</b> live first-round swap rights
-    </p>
+    <div class="sumline">
+      <div class="stat"><b>10</b>first-round picks thru 2033</div>
+      <div class="stat"><b>11</b>second-round picks</div>
+      <div class="stat"><b>3</b>live first-round swaps</div>
+    </div>
 
     <div class="tblock">
       <table class="picks">
         <caption>First-round picks</caption>
-        <tr><th>Year</th><th>No.</th><th>Detail</th></tr>
+        <thead><tr><th>Year</th><th>No.</th><th>Detail</th></tr></thead>
+        <tbody>
         <tr><td class="yr">2027</td><td class="n">1</td><td>2nd-best of UTA / CLE / MIN <span class="via">— best went to Memphis (Jackson), worst to Phoenix</span></td></tr>
         <tr><td class="yr">2028</td><td class="n">1</td><td>Own, with swap rights vs CLE <span class="via">(Mitchell)</span> and LAL <span class="via">(Kessler)</span></td></tr>
         <tr><td class="yr">2029</td><td class="n">2</td><td>Two most favorable of UTA / CLE / MIN <span class="via">— worst to Phoenix; MIN top-5 protected</span></td></tr>
@@ -236,13 +249,15 @@
         <tr><td class="yr">2031</td><td class="n">2</td><td>Own + LAL unprotected <span class="via">(Kessler)</span></td></tr>
         <tr><td class="yr">2032</td><td class="n">1</td><td>Own</td></tr>
         <tr><td class="yr">2033</td><td class="n">2</td><td>Own + LAL unprotected <span class="via">(Kessler)</span></td></tr>
+        </tbody>
       </table>
     </div>
 
     <div class="tblock">
       <table class="picks">
         <caption>Second-round picks</caption>
-        <tr><th>Year</th><th>No.</th><th>Detail</th></tr>
+        <thead><tr><th>Year</th><th>No.</th><th>Detail</th></tr></thead>
+        <tbody>
         <tr><td class="yr">2027</td><td class="n">3</td><td>Most favorable of BOS/ORL · DEN · CHA</td></tr>
         <tr><td class="yr">2028</td><td class="n">2</td><td>CLE · least favorable of DET/CHA/LAC/MIA/NYK</td></tr>
         <tr><td class="yr">2029</td><td class="n">1</td><td>Own</td></tr>
@@ -250,6 +265,7 @@
         <tr><td class="yr">2031</td><td class="n">2</td><td>Own · most favorable of BOS/CLE</td></tr>
         <tr><td class="yr">2032</td><td class="n">1</td><td>CLE</td></tr>
         <tr><td class="yr">2033</td><td class="n">1</td><td>Own</td></tr>
+        </tbody>
       </table>
     </div>
 
@@ -273,4 +289,4 @@
 </script>
 </body>
 </html>
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       
